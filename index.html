@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineCode Studio — AI Code-Driven Motion Graphic Video Generator</title>
+  <meta name="description" content="Web tools generator konten video motion graphic berbasis kode (Short 9:16 >1 menit & Long 16:9 3-5 menit) terhubung langsung ke Google AI Studio Gemini API Key.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- ==================== LOGIN GATE: GOOGLE AI STUDIO API KEY ==================== -->
+  <section id="authGate" class="auth-gate" aria-label="Hubungkan Google AI Studio">
+    <div class="auth-card animate-scale-in">
+      <div class="auth-brand">
+        <img src="assets/icons/logo.svg" alt="Logo CineCode Studio">
+        <div>
+          <h1>CineCode Studio</h1>
+          <span>Hubungkan Google AI Studio (Gemini API Key)</span>
+        </div>
+      </div>
+
+      <p class="auth-lead">
+        Masukkan <strong>Gemini API Key</strong> dari akun <strong>Google AI Studio</strong> Anda untuk langsung terhubung ke Gemini dan membuka studio generator video motion graphic.
+      </p>
+
+      <div class="auth-pill-row">
+        <span class="engine-pill">
+          <img src="assets/icons/gemini-spark.svg" alt="" width="14" height="14"> Google AI Studio Direct
+        </span>
+        <span class="engine-pill">Nano Banana 3 Visuals</span>
+        <span class="engine-pill">60 FPS Code Motion</span>
+      </div>
+
+      <form id="apiKeyLoginForm" class="auth-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="loginApiKey">
+            <span>Gemini API Key (Google AI Studio)</span>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:#818CF8;font-size:0.78rem;font-weight:700;">Ambil API Key ↗</a>
+          </label>
+          <div style="display:flex;gap:8px;">
+            <input id="loginApiKey" class="input" type="password" placeholder="AIzaSy..." autocomplete="off" required style="flex:1;">
+            <button type="button" id="btnToggleKey" class="btn btn-secondary btn-sm" title="Tampilkan/Sembunyikan Key">Lihat</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="loginCreatorName">
+            <span>Nama Profil / Studio</span>
+            <span class="field-hint">Opsional</span>
+          </label>
+          <input id="loginCreatorName" class="input" type="text" placeholder="Contoh: Studio Erio">
+        </div>
+
+        <p id="authError" class="hidden" style="color:#FCA5A5;font-size:0.82rem;padding:10px 12px;border-radius:8px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);"></p>
+
+        <button type="submit" id="btnVerifyAndEnter" class="btn btn-primary btn-lg">
+          <img src="assets/icons/gemini-spark.svg" alt="" width="18" height="18">
+          <span>Verifikasi API Key &amp; Masuk Studio</span>
+        </button>
+      </form>
+
+      <p class="auth-note" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+        API Key hanya disimpan di browser lokal Anda (<code>localStorage</code>) dan diverifikasi langsung ke <code>generativelanguage.googleapis.com</code>. Bekerja di <code>npm start</code>, Live Server, maupun buka <code>index.html</code> langsung.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="appShell" class="hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/icons/logo.svg" alt="CineCode Studio">
+          <span>CineCode Studio</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link active">Studio Generator</a>
+          <a href="projects.html" class="nav-link">Pustaka Proyek</a>
+          <a href="settings.html" class="nav-link">Pengaturan API</a>
+        </nav>
+
+        <div class="nav-right">
+          <div id="engineStatusChip" class="status-chip">
+            <span class="status-dot"></span>
+            <span id="engineStatusText">Gemini Terhubung</span>
+          </div>
+          <div class="user-badge">
+            <div id="navUserAvatar" class="user-avatar">G</div>
+            <div class="user-meta">
+              <strong id="navUserName">Creator Gemini</strong>
+              <small id="navUserEmail">Google AI Studio</small>
+            </div>
+            <button type="button" id="btnLogout" class="btn btn-ghost btn-sm" title="Keluar / Ganti API Key">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <div class="studio-grid">
+        <!-- LEFT PANEL: GENERATOR BRIEF FORM -->
+        <section class="panel" aria-label="Form Generator Video">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Buat Video Motion Graphic</h2>
+              <p class="panel-subtitle">Google AI Studio (Gemini) + Nano Banana 3 + Animasi Kode</p>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:16px;">
+            <span class="field-label">Coba Cepat Contoh Ide</span>
+            <div id="sampleIdeasRow" class="sample-row"></div>
+          </div>
+
+          <form id="generatorForm" class="studio-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="inputTitle">
+                <span>1. Judul Video</span>
+                <span class="field-hint">Wajib</span>
+              </label>
+              <input id="inputTitle" class="input" type="text" placeholder="Contoh: Sejarah Kopi Nusantara ke Dunia" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inputTheme">
+                <span>2. Deskripsi Tema &amp; Alur</span>
+                <span class="field-hint">Diproses Google Gemini</span>
+              </label>
+              <textarea id="inputTheme" class="textarea" placeholder="Ceritakan topik utama, poin penting, dan suasana cerita yang ingin disampaikan..." required></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inputStyle">
+                <span>3. Gaya Animasi (Nano Banana 3)</span>
+                <span class="field-hint">Pilih preset / ketik bebas</span>
+              </label>
+              <div id="stylePresetGrid" class="style-grid"></div>
+              <textarea id="inputStyle" class="textarea" style="min-height:70px;margin-top:6px;" placeholder="Deskripsikan gaya visual, misal: Gaya Roblox, Kartun Flat, Wayang Kulit, Art Cut Paper, Cyberpunk Neon..." required></textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">4. Rasio &amp; Format Durasi</span>
+              <div class="ratio-grid">
+                <button type="button" class="ratio-option selected" data-ratio="9:16">
+                  <div class="ratio-box vertical"></div>
+                  <div>
+                    <strong>Short 9:16</strong>
+                    <small>Durasi &gt; 1 Menit</small>
+                  </div>
+                </button>
+                <button type="button" class="ratio-option" data-ratio="16:9">
+                  <div class="ratio-box horizontal"></div>
+                  <div>
+                    <strong>Long 16:9</strong>
+                    <small>Durasi 3–5 Menit</small>
+                  </div>
+                </button>
+              </div>
+              <div id="durationChips" class="duration-chips" style="margin-top:6px;"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="submit" id="btnGenerate" class="btn btn-primary btn-lg">
+                <img src="assets/icons/gemini-spark.svg" alt="" width="18" height="18">
+                <span>Generate Sekarang (Gemini Task Mode)</span>
+              </button>
+              <button type="button" id="btnAddToQueue" class="btn btn-secondary">
+                + Tambah ke Antrean Multi-Proyek (Bisa &gt;10 Proyek)
+              </button>
+            </div>
+          </form>
+
+          <!-- MULTI-PROJECT TASK QUEUE (>10 PROJECTS SUPPORTED) -->
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border-subtle);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:0.94rem;font-weight:800;">Antrean Multi-Proyek (<span id="queueCountBadge">0</span>)</h3>
+                <p class="field-hint">Bisa tambah 10+ proyek sekaligus &amp; pantau proses live</p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="btnRunQueue" class="btn btn-primary btn-sm">▶ Jalankan Semua</button>
+                <button type="button" id="btnClearQueue" class="btn btn-ghost btn-sm">Bersihkan</button>
+              </div>
+            </div>
+            <div id="taskQueueList" style="display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;">
+              <div class="sb-card" style="text-align:center;color:var(--text-muted);font-size:0.8rem;">
+                Belum ada antrean. Klik "+ Tambah ke Antrean Multi-Proyek" untuk menumpuk banyak proyek sekaligus.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: STAGE PREVIEW, REVISION, DOWNLOAD & INSPECTOR -->
+        <div class="stage-column">
+          <section class="panel" aria-label="Preview Video">
+            <div class="stage-toolbar" style="margin-bottom:14px;">
+              <div>
+                <h2 id="stageTitle" class="panel-title">Preview Kanvas Animasi</h2>
+                <p id="stageMeta" class="panel-subtitle">Belum ada video — isi form di kiri lalu klik Generate</p>
+              </div>
+              <div class="version-bar">
+                <span id="currentVersionBadge" class="badge indigo">Siap Render</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper">
+              <div id="emptyStage" class="empty-stage">
+                <img src="assets/icons/gemini-spark.svg" alt="Gemini Spark">
+                <h3>Siap Merender Animasi Berbasis Kode</h3>
+                <p>Pilih gaya <strong>Roblox</strong>, <strong>Kartun Flat</strong>, <strong>Wayang Kulit</strong>, atau <strong>Art Cut Paper</strong>, tentukan rasio 9:16 (&gt;1 menit) atau 16:9 (3–5 menit), lalu klik Generate.</p>
+              </div>
+
+              <canvas id="previewCanvas" class="hidden" aria-label="Canvas preview video motion graphic"></canvas>
+
+              <div id="pipelineOverlay" class="pipeline-overlay hidden">
+                <div class="pipeline-box animate-scale-in">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="spinner"></span>
+                    <strong id="pipelineHeading">Generate lewat Google Gemini...</strong>
+                  </div>
+                  <div id="pipelineSteps" class="pipeline-steps">
+                    <div class="pipeline-step active">Menyiapkan Gemini Task Agent...</div>
+                  </div>
+                  <div class="pipeline-bar">
+                    <div id="pipelineBarFill" class="pipeline-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="playerControls" class="player-controls hidden">
+              <div class="timeline-row">
+                <span id="timeReadout" class="time-readout">00:00 / 01:15</span>
+                <input id="timelineSlider" class="timeline-slider" type="range" min="0" max="75" step="0.1" value="0" aria-label="Timeline video">
+              </div>
+
+              <div class="controls-row">
+                <div class="controls-left">
+                  <button type="button" id="btnPlayPause" class="btn btn-primary btn-sm">▶ Play</button>
+                  <button type="button" id="btnRestart" class="btn btn-secondary btn-sm">↺ Ulang</button>
+                  <button type="button" id="btnMute" class="btn btn-secondary btn-sm">🔊 Audio On</button>
+                </div>
+                <div class="controls-right">
+                  <label for="speedSelect" class="field-hint">Kecepatan Preview:</label>
+                  <select id="speedSelect" class="select" style="width:auto;padding:5px 10px;font-size:0.8rem;">
+                    <option value="1" selected>1x Normal</option>
+                    <option value="2">2x Cepat</option>
+                    <option value="4">4x Cek Cepat</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="interactiveMixBar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:rgba(15,23,42,0.55);border:1px solid var(--border-subtle);border-radius:10px;font-size:0.75rem;">
+                <span style="color:var(--text-muted);font-weight:700;margin-right:4px;">Audio:</span>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkAudioTts" checked> 🗣️ TTS Narasi</label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkAudioBgm" checked> 🎵 Musik Latar</label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkAudioSfx" checked> ✨ SFX</label>
+                <span style="color:var(--text-muted);font-weight:700;margin:0 4px 0 10px;">Lapisan:</span>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkLayerBg" checked> BG</label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkLayerChar" checked> Karakter</label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkLayerProps" checked> Prop Grafik</label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="chkLayerSub" checked> Subtitle</label>
+              </div>
+              <div id="sceneStrip" class="scene-strip" aria-label="Navigasi Scene"></div>
+            </div>
+          </section>
+
+          <div id="workspacePanels" class="hidden" style="display:flex;flex-direction:column;gap:20px;">
+            <div class="bottom-grid">
+              <section class="panel" aria-label="Revisi dan Generate Ulang">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Revisi &amp; Generate Ulang</h3>
+                    <p class="panel-subtitle">Kirim instruksi revisi langsung ke Google Gemini</p>
+                  </div>
+                </div>
+
+                <form id="revisionForm" class="studio-form" style="gap:12px;">
+                  <div class="field-group">
+                    <label class="field-label" for="inputRevision">Deskripsi Revisi</label>
+                    <textarea id="inputRevision" class="textarea" style="min-height:76px;" placeholder="Contoh: Ubah warna lebih gelap dengan aksen emas, percepat gerakan, tambah efek hujan partikel, atau ganti ke gaya Wayang Kulit..."></textarea>
+                  </div>
+                  <button type="submit" id="btnRevise" class="btn btn-primary">
+                    <span>↻ Generate Ulang (Terapkan Revisi)</span>
+                  </button>
+                </form>
+
+                <div style="margin-top:16px;">
+                  <span class="field-label" style="margin-bottom:6px;">Riwayat Versi</span>
+                  <div id="revisionHistory" class="revision-history"></div>
+                </div>
+              </section>
+
+              <section class="panel" aria-label="Download Hasil Video">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Download &amp; Ekspor</h3>
+                    <p class="panel-subtitle">Unduh video nyata atau source code animasi</p>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <button type="button" id="btnDownloadPreview" class="btn btn-primary">
+                    ⬇ Download Video Cuplikan Cepat (15 dtk)
+                  </button>
+                  <button type="button" id="btnDownloadFull" class="btn btn-secondary">
+                    ⬇ Download Video Full Durasi
+                  </button>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button type="button" id="btnDownloadCode" class="btn btn-secondary btn-sm">Kode Animasi (.js)</button>
+                    <button type="button" id="btnDownloadAudioMix" class="btn btn-secondary btn-sm">Skrip Audio/FFmpeg (.py)</button>
+                    <button type="button" id="btnDownloadPrompt" class="btn btn-secondary btn-sm">Prompt Task (.txt)</button>
+                    <button type="button" id="btnDownloadJson" class="btn btn-secondary btn-sm">Storyboard (.json)</button>
+                  </div>
+                </div>
+
+                <div id="exportStatus" class="export-status hidden"></div>
+              </section>
+            </div>
+
+            <section class="panel" aria-label="Inspektor Storyboard dan Kode">
+              <div class="tabs-header">
+                <button type="button" class="tab-btn active" data-tab="paneStoryboard">Storyboard Gemini</button>
+                <button type="button" class="tab-btn" data-tab="paneCode">Kode Animasi (JS)</button>
+                <button type="button" class="tab-btn" data-tab="paneAssets">Aset Nano Banana 3</button>
+                <button type="button" class="tab-btn" data-tab="paneMasterPrompt">Prompt Gemini Task</button>
+                <button type="button" class="tab-btn" data-tab="paneAudioScript">Skrip Audio/FFmpeg</button>
+                <button type="button" class="tab-btn" data-tab="paneAgentLog">Log Proses (8 Tahap)</button>
+              </div>
+
+              <div id="paneStoryboard" class="tab-pane">
+                <div id="storyboardList" class="storyboard-list"></div>
+              </div>
+
+              <div id="paneCode" class="tab-pane hidden">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                  <button type="button" id="btnCopyCode" class="btn btn-secondary btn-sm">Salin Kode</button>
+                </div>
+                <pre id="codeViewer" class="code-viewer"></pre>
+              </div>
+
+              <div id="paneAssets" class="tab-pane hidden">
+                <div id="assetsList" class="storyboard-list"></div>
+              </div>
+
+              <div id="paneMasterPrompt" class="tab-pane hidden">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                  <button type="button" id="btnCopyMasterPrompt" class="btn btn-secondary btn-sm">Salin Prompt Gemini Task</button>
+                </div>
+                <pre id="masterPromptViewer" class="code-viewer" style="white-space:pre-wrap;"></pre>
+              </div>
+
+              <div id="paneAudioScript" class="tab-pane hidden">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                  <button type="button" id="btnCopyAudioScript" class="btn btn-secondary btn-sm">Salin Skrip SciPy/FFmpeg</button>
+                </div>
+                <pre id="audioScriptViewer" class="code-viewer"></pre>
+              </div>
+
+              <div id="paneAgentLog" class="tab-pane hidden">
+                <div id="agentLogList" class="storyboard-list"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/gemini-task-agent.js"></script>
+  <script src="js/task-queue.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/style-renderers.js"></script>
+  <script src="js/audio-studio.js"></script>
+  <script src="js/motion-engine.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

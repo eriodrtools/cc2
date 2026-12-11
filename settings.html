@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan API — CineCode Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <section id="authGate" class="auth-gate hidden" aria-label="Hubungkan Google AI Studio">
+    <div class="auth-card animate-scale-in">
+      <div class="auth-brand">
+        <img src="assets/icons/logo.svg" alt="Logo CineCode Studio">
+        <div>
+          <h1>CineCode Studio</h1>
+          <span>Masukkan Gemini API Key untuk membuka Pengaturan</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-lg" style="width:100%;">Kembali ke Halaman Masuk</a>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/icons/logo.svg" alt="CineCode Studio">
+          <span>CineCode Studio</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Studio Generator</a>
+          <a href="projects.html" class="nav-link">Pustaka Proyek</a>
+          <a href="settings.html" class="nav-link active">Pengaturan API</a>
+        </nav>
+        <div class="nav-right">
+          <div class="user-badge">
+            <div id="navUserAvatar" class="user-avatar">G</div>
+            <div class="user-meta">
+              <strong id="navUserName">Creator Gemini</strong>
+              <small id="navUserEmail">Google AI Studio</small>
+            </div>
+            <button type="button" id="btnLogout" class="btn btn-ghost btn-sm">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <div class="page-header">
+        <div>
+          <h1>Pengaturan Google AI Studio (Gemini API Key)</h1>
+          <p class="panel-subtitle">Periksa status koneksi Gemini dan perbarui API Key Google AI Studio Anda kapan saja.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="panel">
+          <h2 class="panel-title" style="margin-bottom:14px;">Status Koneksi Google AI Studio</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:0.9rem;">
+            <div><span class="field-hint">Nama Studio:</span> <strong id="profileName">-</strong></div>
+            <div><span class="field-hint">API Key Aktif:</span> <strong id="profileEmail">-</strong></div>
+            <div><span class="field-hint">Model Aktif:</span> <strong id="profileProvider">-</strong></div>
+            <div class="export-status" id="serverStatusBox">Memverifikasi koneksi ke Google AI Studio...</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title" style="margin-bottom:14px;">Ganti / Perbarui Gemini API Key</h2>
+          <form id="settingsForm" class="studio-form">
+            <div class="field-group">
+              <label class="field-label" for="settingGeminiKey">
+                <span>Gemini API Key (Google AI Studio)</span>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:#818CF8;font-size:0.76rem;">Buka AI Studio ↗</a>
+              </label>
+              <input id="settingGeminiKey" class="input" type="password" placeholder="AIzaSy..." required>
+            </div>
+
+            <button type="submit" id="btnSaveSettings" class="btn btn-primary">Verifikasi &amp; Simpan API Key</button>
+            <p id="settingsSavedMsg" class="hidden" style="color:#6EE7B7;font-size:0.84rem;font-weight:600;"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/settings-page.js"></script>
+</body>
+</html>

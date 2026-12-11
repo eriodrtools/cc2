@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pustaka Proyek — CineCode Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <section id="authGate" class="auth-gate hidden" aria-label="Login Google dan Gemini">
+    <div class="auth-card animate-scale-in">
+      <div class="auth-brand">
+        <img src="assets/icons/logo.svg" alt="Logo CineCode Studio">
+        <div>
+          <h1>CineCode Studio</h1>
+          <span>Silakan login via Google untuk membuka Pustaka Proyek</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-lg" style="width:100%;">Kembali ke Halaman Login</a>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/icons/logo.svg" alt="CineCode Studio">
+          <span>CineCode Studio</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Studio Generator</a>
+          <a href="projects.html" class="nav-link active">Pustaka Proyek</a>
+          <a href="settings.html" class="nav-link">Pengaturan API</a>
+        </nav>
+        <div class="nav-right">
+          <div class="user-badge">
+            <div id="navUserAvatar" class="user-avatar">G</div>
+            <div class="user-meta">
+              <strong id="navUserName">Creator</strong>
+              <small id="navUserEmail">creator@gmail.com</small>
+            </div>
+            <button type="button" id="btnLogout" class="btn btn-ghost btn-sm">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <div class="page-header">
+        <div>
+          <h1>Pustaka Proyek Video</h1>
+          <p class="panel-subtitle">Cari, filter, buka kembali untuk revisi, atau hapus proyek motion graphic tersimpan.</p>
+        </div>
+        <a href="index.html" class="btn btn-primary">+ Buat Video Baru</a>
+      </div>
+
+      <div class="filter-bar">
+        <input id="searchProjects" class="input" type="search" placeholder="Cari judul atau tema video..." style="max-width:340px;">
+        <select id="filterRatio" class="select" style="max-width:190px;">
+          <option value="">Semua Rasio</option>
+          <option value="9:16">Short 9:16 (&gt;1 mnt)</option>
+          <option value="16:9">Long 16:9 (3–5 mnt)</option>
+        </select>
+        <select id="filterStyle" class="select" style="max-width:210px;">
+          <option value="">Semua Gaya Animasi</option>
+          <option value="roblox">Gaya Roblox</option>
+          <option value="flat-cartoon">Kartun Flat</option>
+          <option value="wayang-kulit">Wayang Kulit</option>
+          <option value="cut-paper">Art Cut Paper</option>
+          <option value="custom">Kustom</option>
+        </select>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/projects-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none">
+  <defs>
+    <radialGradient id="kelir" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#291507"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="80" rx="10" fill="url(#kelir)"/>
+  <!-- Gunungan Silhouette -->
+  <path d="M60 10 C46 28 36 46 38 72 L82 72 C84 46 74 28 60 10 Z" fill="#1C1008" stroke="#FBBF24" stroke-width="1.6"/>
+  <path d="M60 22 L52 40 L60 58 L68 40 Z" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+  <circle cx="60" cy="40" r="3.5" fill="#FDE68A"/>
+  <path d="M22 72 L98 72" stroke="#FBBF24" stroke-width="2" opacity="0.7"/>
+</svg>

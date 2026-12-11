@@ -1,0 +1,22 @@
+{
+  "name": "cinecode-studio",
+  "version": "1.0.0",
+  "description": "Web tools generator konten video motion graphic berbasis kode (Short 9:16 >1m & Long 16:9 3-5m) dengan pipeline Gemini Task, Nano Banana 3 Visual Engine, dan login Google/Gemini.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "motion-graphics",
+    "gemini",
+    "nano-banana-3",
+    "video-generator",
+    "canvas-animation",
+    "web-app"
+  ],
+  "license": "MIT"
+}
